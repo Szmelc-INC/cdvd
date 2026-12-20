@@ -1,7 +1,7 @@
 # cdvd PKGBUILD for Arch Linux
 # Maintainer: sernik <serainox@gmail.com>
-pkgname=cdvd-git
-pkgver=0.r0.g0000000
+pkgname=cdvd
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="CLI bouncing DVD logo (cdvd) — fast, tiny, stupidly fun."
 arch=('x86_64' 'aarch64')
@@ -9,20 +9,16 @@ url="https://github.com/Szmelc-INC/cdvd"
 license=('custom')
 depends=()
 makedepends=('git' 'make' 'gcc')
-provides=('cdvd')
-conflicts=('cdvd')
+conflicts=('cdvd-git')
+replaces=('cdvd-git')
 source=("git+$url.git")
 sha256sums=('SKIP')
 
 pkgver() {
-  cd "$srcdir/cdvd"
-  # Prefer tag-based version; fallback to r<rev>.g<hash>
-  if git describe --tags --long --always >/dev/null 2>&1; then
-    git describe --tags --long --always \
-      | sed -E 's/^v//; s/-([0-9]+)-g/.r\1.g/; s/-/./'
-  else
-    printf "r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
-  fi
+  cd "cdvd"
+  # The version is the last v* tag, plus .r<commits>.<hash> when there are commits after it.
+  git describe --long --tags --abbrev=7 --match 'v[0-9]*' |
+    sed -E 's/^v//; s/-([0-9]+)-g([0-9a-f]+)$/.r\1.\2/; s/\.r0\.[0-9a-f]+$//; s/-//g'
 }
 
 prepare() {
