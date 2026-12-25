@@ -1,0 +1,54 @@
+name: release
+
+# Builds cdvd for Windows and attaches it to the release of the tag under the
+# names Szmelc Core downloads: cdvd_windows_<arch>.exe and SHA256SUMS. Linux,
+# macOS and FreeBSD build it from source (make), so they need no files here.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to release
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag || github.ref_name }}
+      LLVM_MINGW: '20261215'
+      LLVM_MINGW_SHA256: 7f4e94c4c3a22644d55d161c15c3c0cb4aae2373a83af87e460bb8c0af7058be
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Toolchain (llvm-mingw)
+        run: |
+          f=llvm-mingw-$LLVM_MINGW-ucrt-ubuntu-22.04-x86_64.tar.xz
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/mstorsjo/llvm-mingw/releases/download/$LLVM_MINGW/$f"
+          echo "$LLVM_MINGW_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/llvm-mingw"
+          tar -xJf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP/llvm-mingw" --strip-components=1
+          echo "$RUNNER_TEMP/llvm-mingw/bin" >>"$GITHUB_PATH"
+
+      - name: Build
+        run: |
+          scripts/build-windows amd64
+          scripts/build-windows arm64
+          cd dist
+          sha256sum -- * >SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Publish
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes
+          fi
+          gh release upload "$TAG" dist/* --clobber

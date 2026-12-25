@@ -12,7 +12,7 @@
       packages = forAllSystems (pkgs: rec {
         cdvd = pkgs.stdenv.mkDerivation {
           pname = "cdvd";
-          version = "0.1.0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
+          version = "0.2.0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
           src = ./.;
           nativeBuildInputs = [ pkgs.gcc ];
           makeFlags = [ "DESTDIR=$(out)" "BINDIR=/bin" "PREFIX=/" ];
