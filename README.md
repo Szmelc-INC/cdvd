@@ -76,6 +76,11 @@
 > ```sh
 > make && sudo make install && make clean
 > ```
+> Windows (PowerShell), a ready `cdvd.exe` from the latest release through [Szmelc Core](https://github.com/Szmelc-INC/szmelc-core):
+> ```powershell
+> irm https://szmelc-inc.github.io/szmelc-core/get.ps1 | iex; szmelc install cdvd
+> ```
+> Or build it yourself on Linux with llvm-mingw: `make windows` (writes `dist/cdvd_windows_{amd64,arm64}.exe`).
 
 ---
 
@@ -233,8 +238,8 @@
 > DETAILS
 >## Requirements
 >
->- A POSIX‑y environment (Linux, BSD, macOS).
->- `ncursesw`, `gcc`/`clang`, and `make` (if using the Makefile).
+>- A POSIX‑y environment (Linux, BSD, macOS), or Windows 10/11 (console or Windows Terminal; best effort, built with PDCurses).
+>- `ncursesw`, `gcc`/`clang`, and `make` (if using the Makefile); for Windows builds llvm-mingw or mingw-w64.
 >- UTF‑8 locale (e.g., `LANG=en_US.UTF-8`).
 >
 > ---

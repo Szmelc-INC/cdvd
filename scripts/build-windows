@@ -1,0 +1,47 @@
+#!/bin/sh
+# build-windows ARCH [CC]: cross-compile cdvd.exe for Windows (ARCH amd64 or
+# arm64) into dist/cdvd_windows_ARCH.exe, the name Szmelc Core downloads.
+# The terminal library is PDCurses (Windows console port, wide characters,
+# UTF-8), fetched at a fixed version and checked. CC defaults to the
+# llvm-mingw / mingw-w64 compiler for ARCH.
+set -eu
+cd "$(dirname "$0")/.."
+arch=${1:?usage: scripts/build-windows amd64|arm64 [CC]}
+case $arch in
+  amd64) triple=x86_64-w64-mingw32 ;;
+  arm64) triple=aarch64-w64-mingw32 ;;
+  *) echo "unknown arch $arch" >&2; exit 2 ;;
+esac
+cc=${2:-}
+if [ -z "$cc" ]; then
+  for c in "$triple-clang" "$triple-gcc"; do
+    if command -v "$c" >/dev/null 2>&1; then cc=$c; break; fi
+  done
+fi
+[ -n "$cc" ] || { echo "no compiler for $triple: install llvm-mingw or mingw-w64" >&2; exit 1; }
+ar=$(command -v "$triple-ar" || command -v llvm-ar || echo ar)
+
+pdc_ver=3.9
+pdc_sum=590dbe0f5835f66992df096d3602d0271103f90cf8557a5d124f693c2b40d7ec
+work=build/windows-$arch
+pdc=build/PDCurses-$pdc_ver
+mkdir -p "$work" dist
+if [ ! -d "$pdc" ]; then
+  curl -fsSL -o "build/pdcurses.tar.gz" "https://github.com/wmcbrine/PDCurses/archive/refs/tags/$pdc_ver.tar.gz"
+  echo "$pdc_sum  build/pdcurses.tar.gz" | sha256sum -c - >/dev/null
+  tar -xzf build/pdcurses.tar.gz -C build
+fi
+
+flags="-O2 -DPDC_WIDE -DPDC_FORCE_UTF8 -I$pdc"
+for f in "$pdc"/pdcurses/*.c "$pdc"/wincon/*.c; do
+  o=$work/$(basename "$f" .c).o
+  # shellcheck disable=SC2086 # flags are words
+  "$cc" $flags -w -c "$f" -o "$o"
+done
+rm -f "$work/libpdcurses.a"
+"$ar" rcs "$work/libpdcurses.a" "$work"/*.o
+
+out=dist/cdvd_windows_$arch.exe
+# shellcheck disable=SC2086
+"$cc" $flags -std=c11 -Wall -Wextra -static -s -o "$out" dvd_ascii.c win32.c "$work/libpdcurses.a" -lm
+echo "$out"

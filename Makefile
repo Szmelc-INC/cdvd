@@ -39,7 +39,7 @@ DESTDIR ?=
 INSTALL ?= install
 STRIP   ?= strip
 
-.PHONY: all clean run install uninstall update-logo
+.PHONY: all clean run install uninstall update-logo windows
 
 all: $(TARGET)
 
@@ -66,5 +66,12 @@ uninstall:
 	$(RM) "$(DESTDIR)$(BINDIR)/$(INSTALL_NAME)"
 	@echo "Removed $(DESTDIR)$(BINDIR)/$(INSTALL_NAME)"
 
+# Windows: dist/cdvd_windows_{amd64,arm64}.exe with PDCurses, needs llvm-mingw
+# (or mingw-w64 for amd64). The release workflow runs the same script.
+windows:
+	scripts/build-windows amd64
+	scripts/build-windows arm64
+
 clean:
 	$(RM) $(TARGET)
+	$(RM) -r build dist
