@@ -1,8 +1,8 @@
 <div align="center">
   
 <picture>
-    <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/serainox420/serainox420/personal/vector/logo-white.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/serainox420/serainox420/personal/vector/logo-black.png">
+    <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/sernik77/serainox420/personal/vector/logo-white.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sernik77/serainox420/personal/vector/logo-black.png">
     <img src="https://i.imgur.com/qpgeyna.png" alt="cDvD" width="124" />
 
 </picture><h1><samp><b>𝙘𝘿𝙫𝘿</b></samp></h1>    
@@ -223,14 +223,14 @@
 >>## Logos / Banners
 >> <details><summary><b><h3>Images / Logos</b></summary>
 >> Banners <br>
->> <img src="https://raw.githubusercontent.com/serainox420/serainox420/refs/heads/personal/vector/banner-black2.svg" alt="long" width="280">
+>> <img src="https://raw.githubusercontent.com/sernik77/serainox420/refs/heads/personal/vector/banner-black2.svg" alt="long" width="280">
 >>  </a><br><br>
->> <img src="https://raw.githubusercontent.com/serainox420/serainox420/refs/heads/personal/vector/banner-white2.svg" alt="long" width="280">
+>> <img src="https://raw.githubusercontent.com/sernik77/serainox420/refs/heads/personal/vector/banner-white2.svg" alt="long" width="280">
 >>  </a><br><br>
 >> Logos <br>
->> <img src="https://raw.githubusercontent.com/serainox420/serainox420/refs/heads/personal/vector/logo-white.svg" alt="long" width="80">
+>> <img src="https://raw.githubusercontent.com/sernik77/serainox420/refs/heads/personal/vector/logo-white.svg" alt="long" width="80">
 >>  </a><br><br>
->> <img src="https://raw.githubusercontent.com/serainox420/serainox420/refs/heads/personal/vector/logo-black.svg" alt="long" width="80">
+>> <img src="https://raw.githubusercontent.com/sernik77/serainox420/refs/heads/personal/vector/logo-black.svg" alt="long" width="80">
 >> </details></h3>
 >> ---
 
